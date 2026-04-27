@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerStart - Профориентация тесті</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body class="landing-page">
+    <header class="landing-header">
+      <div class="landing-container landing-header-inner">
+        <a class="landing-logo" href="#">
+          <span class="landing-logo-icon"><img src="assets/figma/asset_17.svg" alt="" /></span>
+          <span>CareerStart</span>
+        </a>
+        <nav class="landing-nav">
+          <a href="#about">Туралы</a>
+          <a href="#how">Қалай жұмыс істейді</a>
+          <a class="landing-pill-btn" href="test.html">Тест тапсыру</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="landing-hero">
+        <div class="landing-container landing-hero-grid">
+          <div>
+            <span class="landing-badge">8-9 сынып оқушыларына арналған</span>
+            <h1>Болашақ мамандығыңды бүгін тап</h1>
+            <p>
+              Халықаралық RIASEC моделіне негізделген қарапайым кәсіптік бағдарлау тестін
+              тапсырып, өзіңе сәйкес келетін мамандықтарды анықта.
+            </p>
+            <div class="landing-hero-actions">
+              <a class="landing-pill-btn" href="test.html">Тест тапсыру</a>
+              <a class="landing-pill-btn ghost" href="#about">Толығырақ білу</a>
+            </div>
+            <div class="landing-meta">
+              <span><img src="assets/figma/asset_05.svg" alt="" /> 40-50 сұрақ</span>
+              <span><img src="assets/figma/asset_06.svg" alt="" /> 20 минут</span>
+              <span><img src="assets/figma/asset_07.svg" alt="" /> PDF нәтижесі</span>
+            </div>
+          </div>
+          <div class="landing-hero-image-wrap">
+            <div id="canvas-container" style="width: 100%; height: 500px; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px -5px rgba(79, 70, 229, 0.2); position: relative; background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);">
+            </div>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+            <script>
+                const container = document.getElementById('canvas-container');
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                container.appendChild(renderer.domElement);
+
+                // Lights for colors
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+                scene.add(ambientLight);
+                const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+                dirLight.position.set(5, 5, 5);
+                scene.add(dirLight);
+                const dirLight2 = new THREE.DirectionalLight(0xcbb7ff, 0.6);
+                dirLight2.position.set(-5, -5, -5);
+                scene.add(dirLight2);
+
+                // Create a 3D Book representing Education & Career
+                const bookGroup = new THREE.Group();
+
+                // Book Cover
+                const coverGeo = new THREE.BoxGeometry(2.2, 3, 0.4);
+                const coverMat = new THREE.MeshPhongMaterial({ color: 0x3730a3, flatShading: true });
+                const cover = new THREE.Mesh(coverGeo, coverMat);
+                bookGroup.add(cover);
+
+                // Book Pages
+                const pagesGeo = new THREE.BoxGeometry(2.05, 2.8, 0.45);
+                const pagesMat = new THREE.MeshPhongMaterial({ color: 0xffffff });
+                const pages = new THREE.Mesh(pagesGeo, pagesMat);
+                pages.position.x = 0.12; 
+                bookGroup.add(pages);
+
+                // A glowing star representing success/career goal
+                const starGeo = new THREE.OctahedronGeometry(0.5, 0);
+                const starMat = new THREE.MeshPhongMaterial({ color: 0xfacc15, emissive: 0xb45309 });
+                const star = new THREE.Mesh(starGeo, starMat);
+                star.position.y = 2.5;
+                bookGroup.add(star);
+
+                scene.add(bookGroup);
+                camera.position.z = 6;
+
+                // Mouse interaction
+                let mouseX = 0;
+                let mouseY = 0;
+                container.addEventListener('mousemove', (e) => {
+                    const rect = container.getBoundingClientRect();
+                    mouseX = ((e.clientX - rect.left) / container.clientWidth) * 2 - 1;
+                    mouseY = -((e.clientY - rect.top) / container.clientHeight) * 2 + 1;
+                });
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    // Smooth rotation for the book
+                    bookGroup.rotation.x += 0.003;
+                    bookGroup.rotation.y += 0.006;
+                    
+                    // Star animation
+                    star.rotation.y += 0.02;
+                    star.rotation.x += 0.01;
+                    star.position.y = 2.3 + Math.sin(Date.now() * 0.003) * 0.2;
+                    
+                    // Mouse interaction
+                    bookGroup.rotation.x += mouseY * 0.05;
+                    bookGroup.rotation.y += mouseX * 0.05;
+                    
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                // Resize handler
+                window.addEventListener('resize', () => {
+                    if(container.clientWidth > 0) {
+                        camera.aspect = container.clientWidth / container.clientHeight;
+                        camera.updateProjectionMatrix();
+                        renderer.setSize(container.clientWidth, container.clientHeight);
+                    }
+                });
+            </script>
+
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="landing-section card-surface">
+        <div class="landing-container">
+          <div class="landing-section-title">
+            <h2>CareerStart қалай жұмыс істейді</h2>
+            <p>
+              Мектеп оқушылары үшін арнайы бейімделген, қарапайым әрі дәл халықаралық Holland
+              RIASEC моделіне негізделген.
+            </p>
+          </div>
+          <div class="landing-steps">
+            <article class="landing-step">
+              <strong>1</strong>
+              <h3>Тестті бастау</h3>
+              <p>Атыңды енгіз де, дайындал. Жауап беруді бастау үшін тіркелу қажет емес.</p>
+            </article>
+            <article class="landing-step">
+              <strong>2</strong>
+              <h3>Сұрақтарға жауап бер</h3>
+              <p>40-50 қарапайым сұраққа жауап бер. «Маған келеді/келмейді» форматында.</p>
+            </article>
+            <article class="landing-step">
+              <strong>3</strong>
+              <h3>Жоспарыңды ал</h3>
+              <p>Үздік мамандықтарыңды бірден көріп, PDF есебін жүктеп ал.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="landing-section">
+        <div class="landing-container">
+          <div class="landing-section-title">
+            <h2>6 тұлға түрін зертте</h2>
+            <p>Біздің тест сіздің негізгі бағыттарға сәйкестігіңізді талдайды.</p>
+          </div>
+          <div class="landing-types">
+            <article><img src="assets/figma/asset_08.svg" alt="" /><h4>Реалистік</h4><p>Практикалық және қолмен жұмыс</p></article>
+            <article><img src="assets/figma/asset_09.svg" alt="" /><h4>Зерттеуші</h4><p>Аналитикалық және ғылыми</p></article>
+            <article><img src="assets/figma/asset_10.svg" alt="" /><h4>Артистік</h4><p>Шығармашылық және мәнерлі</p></article>
+            <article><img src="assets/figma/asset_11.svg" alt="" /><h4>Әлеуметтік</h4><p>Көмек көрсету және оқыту</p></article>
+            <article><img src="assets/figma/asset_12.svg" alt="" /><h4>Кәсіпкерлік</h4><p>Көндіру және басқару</p></article>
+            <article><img src="assets/figma/asset_13.svg" alt="" /><h4>Конвенционалды</h4><p>Ұйымдасқан және мұқият</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section card-surface">
+        <div class="landing-container landing-roadmap-grid">
+          <div>
+            <h2>Жеке жол картаңыз</h2>
+            <p>
+              Сіз ата-анаңызбен немесе мұғалімдеріңізбен талқылай алатын толық PDF есебін
+              аласыз.
+            </p>
+            <ul class="landing-list">
+              <li><img src="assets/figma/asset_14.svg" alt="" /> Толық диаграммалар</li>
+              <li><img src="assets/figma/asset_15.svg" alt="" /> Үздік 5 мамандық</li>
+              <li><img src="assets/figma/asset_16.svg" alt="" /> Колледж ұсыныстары</li>
+            </ul>
+          </div>
+          <div class="landing-result-mock">
+            <p><strong>Нәтиже:</strong> Alex Johnson</p>
+            <p><strong>Үздік сәйкестік:</strong> Әлеуметтік + Артистік</p>
+            <div class="chips">
+              <span>Графикалық дизайнер</span><span>Мұғалім</span><span>Психолог</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section">
+        <div class="landing-container">
+          <div class="landing-section-title">
+            <h2>Тестті неге тапсыру керек?</h2>
+            <p>Өзіңді түсіну - бақытты мансапқа жасалған алғашқы қадам.</p>
+          </div>
+          <div class="landing-benefits">
+            <article>
+              <img src="assets/figma/asset_02.jpg" alt="" />
+              <h4>Күшті жақтарыңды біл</h4>
+              <p>Табиғатыңнан не нәрсеге бейім екеніңді және оны қалай қолдану керектігін анықта.</p>
+            </article>
+            <article>
+              <img src="assets/figma/asset_03.jpg" alt="" />
+              <h4>Уақыт пен жүйкеңді сақта</h4>
+              <p>Болжауды тоқтат. Болашақ оқуыңа нақты бағыт ал.</p>
+            </article>
+            <article>
+              <img src="assets/figma/asset_04.jpg" alt="" />
+              <h4>Отбасыңмен бөліс</h4>
+              <p>Ата-анаңмен маңызды әңгіме құру үшін PDF есебін қолдан.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-container landing-final-cta">
+        <h2>Өз жолыңды табуға дайынсың ба?</h2>
+        <p>CareerStart арқылы өз бағытын тапқан мыңдаған студенттерге қосыл.</p>
+        <a class="landing-pill-btn" href="test.html">CareerStart тестін қазір бастау</a>
+      </section>
+    </main>
+  </body>
+</html>

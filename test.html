@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerStart - Тест</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="test-header-wrap">
+      <div class="landing-container">
+        <a class="landing-logo test-logo-link" href="index.html">
+          <span class="landing-logo-icon"><img src="assets/figma/asset_19.svg" alt="" /></span>
+          <span>CareerStart</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="landing-container test-start-layout">
+      <section class="test-start-card">
+        <h1>Сәлем! Тестті бастайық</h1>
+        <p>
+          Нәтижелеріңізді сақтап, жеке PDF есепті дайындау үшін мәліметтеріңізді енгізіңіз.
+        </p>
+        <div class="input-group">
+          <label for="studentName">Аты-жөніңіз</label>
+          <input id="studentName" type="text" placeholder="Мысалы: Айсұлтан" />
+        </div>
+        <div class="input-group">
+          <label for="studentGrade">Сыныбыңыз</label>
+          <select id="studentGrade">
+            <option value="">Сыныпты таңдаңыз...</option>
+            <option value="8">8 сынып</option>
+            <option value="9">9 сынып</option>
+          </select>
+        </div>
+        <button id="startTestBtn" class="test-start-btn" type="button">
+          Тестті бастау <img src="assets/figma/asset_21.svg" alt="" />
+        </button>
+        <p class="test-privacy">
+          <img src="assets/figma/asset_22.svg" alt="" /> Деректеріңіз құпия сақталады
+        </p>
+      </section>
+
+      <aside class="test-side-info">
+        <div class="test-side-image"><img src="assets/figma/asset_18.jpg" alt="" /></div>
+        <h2>Тест туралы ескертпе:</h2>
+        <ul class="test-notes">
+          <li>
+            <span><img src="assets/figma/asset_23.svg" alt="" /></span>
+            <div><strong>20 минут уақыт</strong><p>Асықпай, ойланып жауап беріңіз. Уақыт шектеулі емес.</p></div>
+          </li>
+          <li>
+            <span><img src="assets/figma/asset_24.svg" alt="" /></span>
+            <div><strong>Дұрыс немесе бұрыс жауап жоқ</strong><p>Барынша шынайы жауап бергеніңіз маңызды.</p></div>
+          </li>
+          <li>
+            <span><img src="assets/figma/asset_25.svg" alt="" /></span>
+            <div><strong>Толық есеп</strong><p>Тест соңында мамандықтар тізімі мен колледж ұсыныстарын аласыз.</p></div>
+          </li>
+        </ul>
+      </aside>
+    </main>
+
+    <script src="scripts/questions.js"></script>
+    <script src="scripts/scoring.js"></script>
+    <script src="scripts/app.js"></script>
+  </body>
+</html>

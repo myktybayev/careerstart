@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerStart - Тест өту</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body class="test-process-page">
+    <header class="test-process-header">
+      <div class="test-process-container">
+        <a class="test-process-brand" href="index.html">
+          <span class="landing-logo-icon"><img src="assets/figma/asset_26.svg" alt="" /></span>
+          <span>CareerStart</span>
+        </a>
+        <a class="test-process-exit" href="test.html"
+          ><img src="assets/figma/asset_27.svg" alt="" /> Тесттен шығу</a
+        >
+      </div>
+    </header>
+
+    <main class="test-process-container">
+      <div class="test-process-progress">
+        <div class="test-process-progress-meta">
+          <span id="progressText">Сұрақ 1 / 30</span>
+          <span id="progressPercent">3%</span>
+        </div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+
+      <section class="test-process-card">
+        <p class="test-question-chip">Сұрақ <span id="questionIndex">1</span></p>
+        <h1 id="questionText">Сұрақ жүктелуде...</h1>
+        <p id="questionCategory" class="eyebrow">RIASEC</p>
+        <div id="answerScale" class="test-process-options"></div>
+        <div class="test-process-actions">
+          <button id="prevBtn" class="test-process-prev" type="button">Артқа</button>
+          <button id="nextBtn" class="test-start-btn small" type="button">
+            Келесі сұрақ <img src="assets/figma/asset_28.svg" alt="" />
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="scripts/questions.js"></script>
+    <script src="scripts/scoring.js"></script>
+    <script src="scripts/professions.js"></script>
+    <script src="scripts/app.js"></script>
+  </body>
+</html>

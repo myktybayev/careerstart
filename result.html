@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerStart - Нәтиже</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="test-process-header">
+      <div class="result-container result-header-row">
+        <a class="test-process-brand" href="index.html">
+          <span class="landing-logo-icon"><img src="assets/figma/asset_33.svg" alt="" /></span>
+          <span>CareerStart</span>
+        </a>
+        <a class="result-back-link" href="index.html"
+          ><img src="assets/figma/asset_34.svg" alt="" /> Басты бетке</a
+        >
+      </div>
+    </header>
+
+    <main class="result-container result-page">
+      <section class="result-title">
+        <h1>Жеке жол картаңыз</h1>
+        <p id="studentInfo">Жүктелуде...</p>
+      </section>
+
+      <section class="result-card">
+        <h3><img src="assets/figma/asset_35.svg" alt="" /> Толық диаграмма (RIASEC)</h3>
+        <div id="riasecBars" class="riasec-bars"></div>
+      </section>
+
+      <section class="result-card">
+        <h3><img src="assets/figma/asset_36.svg" alt="" /> Үздік 5 мамандық</h3>
+        <div id="professionList" class="result-profession-list"></div>
+      </section>
+
+      <section class="result-card">
+        <h3><img src="assets/figma/asset_37.svg" alt="" /> Колледждерге ұсыныс (Жамбыл облысы)</h3>
+        <div id="collegeList" class="result-college-grid"></div>
+      </section>
+
+      <section class="result-actions">
+        <button id="shareBtn" class="result-secondary-btn" type="button">Бөлісу</button>
+        <button id="downloadPdfBtn" class="result-primary-btn" type="button">Толық PDF есебін жүктеу</button>
+      </section>
+    </main>
+    <script src="scripts/questions.js"></script>
+    <script src="scripts/professions.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="scripts/pdf.js"></script>
+    <script src="scripts/app.js"></script>
+  </body>
+</html>
